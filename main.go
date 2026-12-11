@@ -62,7 +62,7 @@ func printUsage() {
 
 Commands:
   server   Start the GlowUp Genkit flow server
-  restore  Run the flow locally (requires Vertex AI credentials)
+  restore  Run the flow locally (requires Gemini platform credentials)
   client   Send an HTTP request to a running GlowUp server`)
 }
 
@@ -83,7 +83,7 @@ func runServer(args []string) {
 
 	ctx := context.Background()
 
-	// Initialize Genkit with the Vertex AI plugin
+	// Initialize Genkit with the Gemini platform (Vertex AI) plugin
 	g := genkit.Init(ctx,
 		genkit.WithPlugins(&googlegenai.VertexAI{}),
 	)
@@ -123,7 +123,7 @@ func runRestore(args []string) {
 
 	ctx := context.Background()
 
-	// Initialize Genkit with the Vertex AI plugin
+	// Initialize Genkit with the Gemini platform (Vertex AI) plugin
 	g := genkit.Init(ctx,
 		genkit.WithPlugins(&googlegenai.VertexAI{}),
 	)
@@ -312,7 +312,7 @@ func saveResult(resultData, requestedFilename string) error {
 	if exts, err := mime.ExtensionsByType(mimeType); err == nil && len(exts) > 0 {
 		ext = exts[0]
 		// standardize jpeg extension
-		if ext == ".jpe" || ext == ".jpeg" {
+		if ext == ".jfif" || ext == ".jpe" || ext == ".jpeg" {
 			ext = ".jpg"
 		}
 	}
