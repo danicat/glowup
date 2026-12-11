@@ -1,6 +1,6 @@
 # GlowUp (Go)
 
-GlowUp is a professional-grade photo restoration tool powered by [Firebase Genkit](https://github.com/firebase/genkit) and the **Gemini 3 Pro Image (Nano Banana Pro)** model. It can transform vintage, damaged, or monochrome photographs into high-fidelity colorized versions.
+GlowUp is a professional-grade photo restoration tool powered by [Firebase Genkit](https://github.com/firebase/genkit) and **Gemini Nano Banana 3** (`gemini-nano-banana-3`). It can transform vintage, damaged, or monochrome photographs into high-fidelity colorized versions.
 
 This project demonstrates a unified Go binary architecture that acts as a Server, a Local CLI, and a Remote Client.
 
@@ -27,7 +27,7 @@ export GOOGLE_CLOUD_LOCATION=global
 ```
 
 ### 2. `restore`
-Runs the restoration flow locally on your machine. This requires Vertex AI credentials and talks directly to the AI model.
+Runs the restoration flow locally on your machine. This requires Google Cloud (Gemini platform) credentials and talks directly to the AI model.
 
 ```bash
 # Restore a local file
@@ -75,7 +75,7 @@ gcloud run deploy glowup \
 | Variable | Description |
 | :--- | :--- |
 | `GOOGLE_CLOUD_PROJECT` | Google Cloud Project ID (Required for `server` and `restore`) |
-| `GOOGLE_CLOUD_LOCATION` | Vertex AI location (Must be `global` for Nano Banana Pro) |
+| `GOOGLE_CLOUD_LOCATION` | Gemini platform location (Must be `global` for Nano Banana 3) |
 | `PORT` | The port the server should listen on (Defaults to `8080`) |
 
 ---
